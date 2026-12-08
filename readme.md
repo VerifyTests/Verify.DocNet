@@ -71,7 +71,7 @@ What a pdf is split into is controlled by Verify's settings for [paged documents
 [Test]
 public Task VerifyFirstPage()
 {
-    var stream = File.OpenRead("sample.pdf");
+    var stream = ProjectFiles.sample_pdf.OpenRead();
     return Verify(stream, "pdf")
         .PagesToInclude(1);
 }
@@ -79,7 +79,7 @@ public Task VerifyFirstPage()
 [Test]
 public Task VerifySecondPage()
 {
-    var stream = File.OpenRead("sample.pdf");
+    var stream = ProjectFiles.sample_pdf.OpenRead();
     return Verify(stream, "pdf")
         .PagesToInclude(_ => _ == 2);
 }
@@ -154,7 +154,7 @@ public Task VerifyPdf() =>
 [Test]
 public Task VerifyPdfStream()
 {
-    var stream = File.OpenRead("sample.pdf");
+    var stream = ProjectFiles.sample_pdf.OpenRead();
     return Verify(stream, "pdf");
 }
 ```

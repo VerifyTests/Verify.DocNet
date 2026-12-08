@@ -40,7 +40,7 @@ public class Samples
     [Test]
     public Task VerifyPdfStream()
     {
-        var stream = File.OpenRead("sample.pdf");
+        var stream = ProjectFiles.sample_pdf.OpenRead();
         return Verify(stream, "pdf");
     }
 
@@ -51,7 +51,7 @@ public class Samples
     [Test]
     public Task VerifyFirstPage()
     {
-        var stream = File.OpenRead("sample.pdf");
+        var stream = ProjectFiles.sample_pdf.OpenRead();
         return Verify(stream, "pdf")
             .PagesToInclude(1);
     }
@@ -59,7 +59,7 @@ public class Samples
     [Test]
     public Task VerifySecondPage()
     {
-        var stream = File.OpenRead("sample.pdf");
+        var stream = ProjectFiles.sample_pdf.OpenRead();
         return Verify(stream, "pdf")
             .PagesToInclude(_ => _ == 2);
     }
@@ -97,7 +97,7 @@ public class Samples
     [Test]
     public async Task VerifyDocReader()
     {
-        var bytes = await File.ReadAllBytesAsync("sample.pdf");
+        var bytes = await File.ReadAllBytesAsync(ProjectFiles.sample_pdf);
         using var reader = DocLib.Instance.GetDocReader(bytes, new(scalingFactor: 2));
         await Verify(reader)
             .ExcludeDerivedTargets("png");
