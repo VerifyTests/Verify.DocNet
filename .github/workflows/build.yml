@@ -51,7 +51,9 @@ jobs:
         shell: bash
         run: |
           curl -sSL "https://archive.apache.org/dist/xmlgraphics/fop/binaries/fop-2.11-bin.zip" -o fop.zip
-          unzip -q fop.zip -d "$RUNNER_TEMP/fop"
+          # cmake rather than unzip: the Windows runner image does not ship unzip.
+          mkdir -p "$RUNNER_TEMP/fop"
+          (cd "$RUNNER_TEMP/fop" && cmake -E tar xf "$GITHUB_WORKSPACE/fop.zip")
           chmod +x "$RUNNER_TEMP/fop/fop-2.11/fop/fop"
           echo "FOP_HOME=$RUNNER_TEMP/fop/fop-2.11/fop" >> "$GITHUB_ENV"
 
