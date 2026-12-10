@@ -10,7 +10,7 @@
     <PackageVersion Include="System.IO.Hashing" Version="11.0.1" />
     <PackageVersion Include="Magick.NET-Q16-AnyCPU" Version="15.1.2" />
     <PackageVersion Include="MarkdownSnippets.MsBuild" Version="30.0.1" />
-    <PackageVersion Include="TUnit" Version="1.90.6" />
+    <PackageVersion Include="TUnit" Version="1.91.0" />
     <PackageVersion Include="ProjectDefaults" Version="1.0.194" />
     <PackageVersion Include="ProjectFiles" Version="1.8.1" />
     <PackageVersion Include="Verify" Version="33.9.0" />
